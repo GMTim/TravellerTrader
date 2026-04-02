@@ -3,6 +3,7 @@ export default class Elements {
       return {
          system: {
             current: $("#currentWorld"),
+            destination: $("#destinationWorld"),
             submit: $("#systemsSubmit")
          }
       }
@@ -12,6 +13,10 @@ export default class Elements {
          current: {
             sector: worldBreakup(this.inputs.system.current).sector,
             hex: worldBreakup(this.inputs.system.current).hex
+         },
+         destination: {
+            sector: worldBreakup(this.inputs.system.destination).sector,
+            hex: worldBreakup(this.inputs.system.destination).hex
          },
          submit: (callback) => {
             this.inputs.system.submit.on("click", async (event) => {

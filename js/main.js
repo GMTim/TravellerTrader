@@ -12,8 +12,11 @@ class Main {
    }
    async loadSystems() {
       const current = this.elements.system.current
-      let currentSystem = await TravellerAPI.create().getWorld(current.sector, current.hex)
-      this.elements.temp = JSON.stringify(currentSystem)
+      const destination = this.elements.system.destination
+      const traveller = TravellerAPI.create()
+      let currentSystem = await traveller.getWorld(current.sector, current.hex)
+      let destinationSystem = await traveller.getWorld(destination.sector, destination.hex)
+      this.elements.temp = JSON.stringify(currentSystem) + "\r" + JSON.stringify(destinationSystem)
    }
    static create() {
       return new Main()
