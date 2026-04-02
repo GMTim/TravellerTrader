@@ -1,0 +1,302 @@
+{
+   "Ag": {
+      "short": "Agricultural",
+      "long": "Agricultural world."
+   },
+   "As": {
+      "short": "Asteroid",
+      "long": "Asteroid belt."
+   },
+   "Ba": {
+      "short": "Barren",
+      "long": "Barren world."
+   },
+   "De": {
+      "short": "Desert",
+      "long": "Desert world."
+   },
+   "Di": {
+      "short": "Dieback",
+      "long": "World with evidence of a previous extinct population."
+   },
+   "Fl": {
+      "short": "Fluid Oceans",
+      "long": "World with fluid hydrographics instead of water."
+   },
+   "Ga": {
+      "short": "Garden",
+      "long": "Garden world."
+   },
+   "He": {
+      "short": "Hellworld",
+      "long": "Harsh, hostile world with extreme conditions."
+   },
+   "Hi": {
+      "short": "High Pop",
+      "long": "High population world."
+   },
+   "Ht": {
+      "short": "High Tech",
+      "long": "High technology world."
+   },
+   "Ic": {
+      "short": "Ice-Capped",
+      "long": "Ice-capped world."
+   },
+   "In": {
+      "short": "Industrial",
+      "long": "Industrialized world."
+   },
+   "Lo": {
+      "short": "Low Pop",
+      "long": "Low population world."
+   },
+   "Lt": {
+      "short": "Low Tech",
+      "long": "Low technology world."
+   },
+   "Na": {
+      "short": "Non-Ag",
+      "long": "Non-agricultural world."
+   },
+   "Ni": {
+      "short": "Non-Ind",
+      "long": "Non-industrial world."
+   },
+   "Oc": {
+      "short": "Ocean",
+      "long": "Ocean world."
+   },
+   "Pa": {
+      "short": "Pre-Ag",
+      "long": "Pre-agricultural world."
+   },
+   "Ph": {
+      "short": "Pre-High Pop",
+      "long": "Pre-high population world."
+   },
+   "Pi": {
+      "short": "Pre-Ind",
+      "long": "Pre-industrial world."
+   },
+   "Po": {
+      "short": "Poor",
+      "long": "Poor world."
+   },
+   "Pr": {
+      "short": "Pre-Rich",
+      "long": "Pre-rich world."
+   },
+   "Ri": {
+      "short": "Rich",
+      "long": "Rich world."
+   },
+   "Va": {
+      "short": "Vacuum",
+      "long": "Vacuum world."
+   },
+   "Wa": {
+      "short": "Water",
+      "long": "Water world."
+   },
+   "Fr": {
+      "short": "Frozen",
+      "long": "Frozen world."
+   },
+   "Ho": {
+      "short": "Hot",
+      "long": "Hot world."
+   },
+   "Co": {
+      "short": "Cold",
+      "long": "Cold world."
+   },
+   "Lk": {
+      "short": "Locked",
+      "long": "Tidally locked or close satellite world."
+   },
+   "Tr": {
+      "short": "Tropic",
+      "long": "Tropical world."
+   },
+   "Tu": {
+      "short": "Tundra",
+      "long": "Tundra world."
+   },
+   "Tz": {
+      "short": "Twilight Zone",
+      "long": "World in twilight-zone conditions."
+   },
+   "Fa": {
+      "short": "Farming",
+      "long": "Secondary farming world."
+   },
+   "Mi": {
+      "short": "Mining",
+      "long": "Secondary mining world."
+   },
+   "Mr": {
+      "short": "Military Rule",
+      "long": "World under military rule."
+   },
+   "Mr(AAAA)": {
+      "short": "Military Rule",
+      "long": "World under military rule by the listed allegiance."
+   },
+   "Px": {
+      "short": "Prison Camp",
+      "long": "Main world used as a prison or exile camp."
+   },
+   "Pe": {
+      "short": "Penal Colony",
+      "long": "Secondary penal colony."
+   },
+   "Re": {
+      "short": "Reserve",
+      "long": "Reserve world or reserve designation."
+   },
+   "Cp": {
+      "short": "Subsector Capital",
+      "long": "Subsector capital."
+   },
+   "Cs": {
+      "short": "Sector Capital",
+      "long": "Sector capital."
+   },
+   "Cx": {
+      "short": "Capital",
+      "long": "Capital world."
+   },
+   "Cy": {
+      "short": "Colony",
+      "long": "Colony world."
+   },
+   "Sa": {
+      "short": "Satellite",
+      "long": "Main world is a satellite, typically a moon of a gas giant."
+   },
+   "Fo": {
+      "short": "Forbidden",
+      "long": "Forbidden world, typically Red Zone."
+   },
+   "Pz": {
+      "short": "Puzzle",
+      "long": "Puzzle world, typically Amber Zone."
+   },
+   "Da": {
+      "short": "Danger",
+      "long": "Dangerous world, typically Amber Zone."
+   },
+   "Ab": {
+      "short": "Archive",
+      "long": "Data repository."
+   },
+   "An": {
+      "short": "Ancient Site",
+      "long": "Ancient site."
+   },
+   "Rs": {
+      "short": "Research Station",
+      "long": "Imperial research station."
+   },
+   "RsA": {
+      "short": "Research Station",
+      "long": "Research station with a letter designator, such as Alpha or Beta."
+   },
+   "O:XXYY": {
+      "short": "Owned",
+      "long": "Controlled by the world in the listed hex."
+   },
+   "O:SSSS-XXYY": {
+      "short": "Owned",
+      "long": "Controlled by the world in the listed hex in another sector."
+   },
+   "[Sophont]": {
+      "short": "Major Homeworld",
+      "long": "Homeworld of a major race."
+   },
+   "(Sophont)": {
+      "short": "Minor Homeworld",
+      "long": "Homeworld of a minor race."
+   },
+   "(Sophont)#": {
+      "short": "Minor Homeworld",
+      "long": "Minor-race homeworld with a population fraction marker."
+   },
+   "Di(Sophont)": {
+      "short": "Extinct Homeworld",
+      "long": "Homeworld of an extinct minor race."
+   },
+   "Soph0-9": {
+      "short": "Sophont Pop",
+      "long": "Sophont population code showing tenths of population."
+   },
+   "SophW": {
+      "short": "Sophont Pop",
+      "long": "Sophont population code showing 100% population."
+   },
+   "S0-9": {
+      "short": "Legacy Sophont Pop",
+      "long": "Legacy sophont population code showing tenths of population."
+   },
+   "Sw": {
+      "short": "Legacy Sophont Pop",
+      "long": "Legacy sophont population code showing 100% population."
+   },
+   "S:0": {
+      "short": "Legacy Sophont Pop",
+      "long": "Legacy sophont population code variant."
+   },
+   "Nh": {
+      "short": "Non-Hiver",
+      "long": "Non-Hiver population marker."
+   },
+   "Nk": {
+      "short": "Non-K'kree",
+      "long": "Non-K'kree population marker."
+   },
+   "Tp": {
+      "short": "Terra-Prime",
+      "long": "Terra-prime environment code."
+   },
+   "Tn": {
+      "short": "Terra-Norm",
+      "long": "Terra-norm environment code."
+   },
+   "Fa (legacy/Hiver)": {
+      "short": "Fascinating",
+      "long": "Legacy Hiver code meaning Fascinating."
+   },
+   "St": {
+      "short": "Steppeworld",
+      "long": "Legacy K'kree steppeworld code."
+   },
+   "Ex": {
+      "short": "Exile Camp",
+      "long": "Legacy Imperial exile camp code."
+   },
+   "Pr (legacy/Imperial)": {
+      "short": "Prison World",
+      "long": "Legacy Imperial prison world code."
+   },
+   "Xb": {
+      "short": "Xboat Station",
+      "long": "Imperial xboat station."
+   },
+   "Cr": {
+      "short": "Reserve Capital",
+      "long": "Zhodani reserve capital."
+   },
+   "S#": {
+      "short": "Stellar Companion",
+      "long": "Legacy stellar-companion orbit annotation."
+   },
+   "S##": {
+      "short": "Stellar Companion",
+      "long": "Legacy stellar-companion orbit annotation with multiple orbit values."
+   },
+   "{...}": {
+      "short": "Comment",
+      "long": "Other comments or annotations."
+   }
+}
