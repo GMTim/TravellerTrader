@@ -28,8 +28,8 @@ export default class UWP {
    get government() { return this.private.fnLookup(GOVERNMENT) }
    get lawLevel() { return this.private.fnLookup(LAW_LEVEL) }
    get techLevel() { return this.private.fnLookup(TECH_LEVEL) }
-   get toString() {
-      return JSON.stringify({
+   get uwp() {
+      return {
          starport: this.starport,
          size: this.size,
          atmosphere: this.atmosphere,
@@ -38,7 +38,10 @@ export default class UWP {
          government: this.government,
          lawLevel: this.lawLevel,
          techLevel: this.techLevel,
-      }, null, 4)
+      }
+   }
+   get toString() {
+      return JSON.stringify(this.uwp, null, 4)
    }
    static async create(uwp) {
       const responce = await fetch("js/data/uwp.json")

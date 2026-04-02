@@ -1,3 +1,4 @@
+import Elements from "./elements.js"
 import TravellerAPI from "./travellerAPI.js"
 
 $(async () => {
@@ -5,12 +6,14 @@ $(async () => {
 })
 
 class Main {
+   elements = Elements.create()
    constructor() {
-      TravellerAPI.create().getWorld("Fornast", "2412").then(world => {
-         console.log(world)
-         console.log(world.UWP.toString)
-         console.log(world.Remarks.toString)
-      })
+      this.elements.system.submit(async _ => await this.loadSystems())
+   }
+   async loadSystems() {
+      const current = this.elements.system.current
+      let currentSystem = await TravellerAPI.create().getWorld(current.sector, current.hex)
+      this.elements.temp = JSON.stringify(currentSystem)
    }
    static create() {
       return new Main()

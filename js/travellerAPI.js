@@ -17,8 +17,8 @@ export default class TravellerAPI {
          const json = await response.json()
          if (json.Worlds && Array.isArray(json.Worlds) && json.Worlds.length > 0) {
             let world = json.Worlds[0]
-            world.UWP = await UWP.create(world.UWP)
-            world.Remarks = await TradeCodes.create(world.Remarks)
+            world.UWP = (await UWP.create(world.UWP)).uwp
+            world.Remarks = (await TradeCodes.create(world.Remarks)).codes
             return json.Worlds[0]
          }
       }

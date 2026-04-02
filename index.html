@@ -11,6 +11,21 @@
 <body>
    <main class="container">
       <h1 class="">Traveller Cargo Finder</h1>
+      <form>
+         <fieldset>
+            Current World
+            <label>
+               Sector
+               <input id="currentSector" type="text" />
+            </label>
+            <label>
+               Hex
+               <input id="currentHex" type="number" />
+            </label>
+         </fieldset>
+         <button id="systemsSubmit">Submit</button>
+      </form>
+      <div id="temp"></div>
    </main>
    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
    <script src="js/main.js" type="module"></script>
