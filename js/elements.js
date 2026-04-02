@@ -1,4 +1,18 @@
+/**
+ * Provides accessors for UI elements and normalized world input values.
+ */
 export default class Elements {
+   /**
+    * Raw jQuery-backed form controls used by the app.
+    *
+    * @returns {{
+    *    system: {
+    *       current: JQuery,
+    *       destination: JQuery,
+    *       submit: JQuery
+    *    }
+    * }}
+    */
    get inputs() {
       return {
          system: {
@@ -8,6 +22,16 @@ export default class Elements {
          }
       }
    }
+
+   /**
+    * Parsed current/destination world values and system form submit binding.
+    *
+    * @returns {{
+    *    current: { sector: string, hex: string },
+    *    destination: { sector: string, hex: string },
+    *    submit: (callback: Function) => void
+    * }}
+    */
    get system() {
       return {
          current: {
@@ -26,13 +50,27 @@ export default class Elements {
          }
       }
    }
+
+   /** @returns {string} */
    get temp() { return $("#temp").text() }
+
+   /** @param {string} val */
    set temp(val) { $("#temp").text(val) }
+
+   /**
+    * @returns {Elements}
+    */
    static create() {
       return new Elements()
    }
 }
 
+/**
+ * Splits a world input value into sector name and hex code.
+ *
+ * @param {JQuery} ele
+ * @returns {{ sector: string, hex: string }}
+ */
 function worldBreakup(ele) {
    const val = ele.val()
    const splitVal = val.split(" ")

@@ -1,3 +1,7 @@
+/**
+ * Resolves compact trade code strings against trade code metadata loaded from
+ * `tradeCodes.json`.
+ */
 export default class TradeCodes {
    private = {
       codes: "",
@@ -11,14 +15,38 @@ export default class TradeCodes {
          }).filter(r => r)
       }
    }
+
+   /**
+    * @param {string} codes Space-delimited trade codes.
+    * @param {Record<string, object>} lookup Trade code metadata keyed by code.
+    */
    constructor(codes, lookup) {
       this.private.codes = codes
       this.private.lookup = lookup
    }
+
+   /**
+    * Expanded trade code records for the current code string.
+    *
+    * @returns {Array<{ code: string } & object>}
+    */
    get codes() { return this.private.fnLookup() }
+
+   /**
+    * Pretty-printed JSON representation of the resolved trade codes.
+    *
+    * @returns {string}
+    */
    get toString() {
       return JSON.stringify(this.codes, null, 4)
    }
+
+   /**
+    * Loads trade code metadata and returns a resolver for the provided codes.
+    *
+    * @param {string} codes Space-delimited trade codes.
+    * @returns {Promise<TradeCodes>}
+    */
    static async create(codes) {
       const responce = await fetch("js/data/tradeCodes.json")
       const json = await responce.json()
