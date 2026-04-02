@@ -2,10 +2,7 @@ export default class Elements {
    get inputs() {
       return {
          system: {
-            current: {
-               sector: $("#currentSector"),
-               hex: $("#currentHex")
-            },
+            current: $("#currentWorld"),
             submit: $("#systemsSubmit")
          }
       }
@@ -13,8 +10,8 @@ export default class Elements {
    get system() {
       return {
          current: {
-            sector: this.inputs.system.current.sector.val(),
-            hex: this.inputs.system.current.hex.val()
+            sector: worldBreakup(this.inputs.system.current).sector,
+            hex: worldBreakup(this.inputs.system.current).hex
          },
          submit: (callback) => {
             this.inputs.system.submit.on("click", async (event) => {
@@ -29,4 +26,11 @@ export default class Elements {
    static create() {
       return new Elements()
    }
+}
+
+function worldBreakup(ele) {
+   const val = ele.val()
+   const splitVal = val.split(" ")
+   const sector = splitVal.slice(0, -1).join(" ")
+   return { sector, hex: splitVal[splitVal.length - 1] }
 }
