@@ -13,8 +13,10 @@ export default class TradeWizard {
    numberOfJumps
    passengerSkillCheck
    constructor() {
-      this.private.eles.system.submit(async _ => await this.getWorlds())
-      this.private.eles.passenger.skillSubmit(_ => this.getPassengers())
+      this.private.eles.submitPressed(async _ => {
+         await this.getWorlds()
+         this.getPassengers()
+      })
    }
    async getWorlds() {
       const api = this.private.api

@@ -9,13 +9,12 @@ export default class Elements {
     *    system: {
     *       current: JQuery,
     *       destination: JQuery,
-    *       numberOfJumps: JQuery,
-    *       submit: JQuery
+    *       numberOfJumps: JQuery
     *    },
     *    passenger: {
-    *       skillRoll: JQuery,
-    *       skillSubmit: JQuery
-    *    }
+    *       skillRoll: JQuery
+    *    },
+    *    submit: JQuery
     * }}
     */
    get inputs() {
@@ -23,13 +22,12 @@ export default class Elements {
          system: {
             current: $("#currentWorld"),
             destination: $("#destinationWorld"),
-            numberOfJumps: $("#destinationWorld"),
-            submit: $("#systemsSubmit")
+            numberOfJumps: $("#destinationWorld")
          },
          passenger: {
-            skillRoll: $("#passengerSkillRoll"),
-            skillSubmit: $("#passengerSkillSubmit")
-         }
+            skillRoll: $("#passengerSkillRoll")
+         },
+         submit: $("#submit")
       }
    }
 
@@ -53,13 +51,7 @@ export default class Elements {
             sector: worldBreakup(this.inputs.system.destination).sector,
             hex: worldBreakup(this.inputs.system.destination).hex
          },
-         numberOfJumps: Number(this.inputs.system.numberOfJumps.val()),
-         submit: (callback) => {
-            this.inputs.system.submit.on("click", async (event) => {
-               event.preventDefault()
-               await callback(event)
-            })
-         }
+         numberOfJumps: Number(this.inputs.system.numberOfJumps.val())
       }
    }
    /**
@@ -78,6 +70,12 @@ export default class Elements {
             })
          }
       }
+   }
+   submitPressed(callback) {
+      this.inputs.submit.on("click", async (event) => {
+         event.preventDefault()
+         await callback(event)
+      })
    }
 
    /**
