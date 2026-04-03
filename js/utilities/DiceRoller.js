@@ -1,5 +1,19 @@
+/**
+ * Rolls one or more six-sided dice and applies an optional die modifier.
+ */
 export default class DiceRoller {
+   /**
+    * Creates a dice roller.
+    */
    constructor() { }
+
+   /**
+    * Rolls a number of d6 dice and adds a modifier to the total.
+    *
+    * @param {number} [dm=0] Die modifier added to the summed roll total.
+    * @param {number} [number=2] Number of six-sided dice to roll.
+    * @returns {{ total: number, rolls: number[], dm: number }}
+    */
    roll(dm = 0, number = 2) {
       let rolls = []
       let total = 0
@@ -11,5 +25,9 @@ export default class DiceRoller {
       total += dm
       return { total, rolls, dm }
    }
+
+   /**
+    * @returns {DiceRoller}
+    */
    static create() { return new DiceRoller() }
 }
