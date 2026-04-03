@@ -1,4 +1,11 @@
 /**
+ * @typedef {object} DiceRollResult
+ * @property {number} total Final roll total after the die modifier is applied.
+ * @property {number[]} rolls Individual d6 results before the modifier is applied.
+ * @property {number} dm Die modifier added to the summed roll total.
+ */
+
+/**
  * Rolls one or more six-sided dice and applies an optional die modifier.
  */
 export default class DiceRoller {
@@ -12,7 +19,7 @@ export default class DiceRoller {
     *
     * @param {number} [dm=0] Die modifier added to the summed roll total.
     * @param {number} [number=2] Number of six-sided dice to roll.
-    * @returns {{ total: number, rolls: number[], dm: number }}
+    * @returns {DiceRollResult}
     */
    roll(dm = 0, number = 2) {
       let rolls = []

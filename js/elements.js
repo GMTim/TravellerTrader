@@ -1,21 +1,37 @@
 /**
+ * @typedef {object} WorldFormValue
+ * @property {string} sector Sector name entered before the hex value.
+ * @property {string} hex Four-digit world hex.
+ */
+
+/**
+ * @typedef {object} SystemFormValues
+ * @property {WorldFormValue} current Current world lookup values.
+ * @property {WorldFormValue} destination Destination world lookup values.
+ * @property {number} numberOfParsecs Route distance in parsecs.
+ */
+
+/**
+ * @typedef {object} PassengerFormValues
+ * @property {number} skillRoll Passenger skill check roll.
+ * @property {(callback: (event: JQuery.ClickEvent) => Promise<void>|void) => void} skillSubmit Binds the passenger roll submit handler.
+ */
+
+/**
+ * @typedef {object} ElementsInputs
+ * @property {{ current: JQuery, destination: JQuery, numberOfParsecs: JQuery }} system System form inputs.
+ * @property {{ skillRoll: JQuery }} passenger Passenger form inputs.
+ * @property {JQuery} submit Route submit button.
+ */
+
+/**
  * Provides accessors for UI elements and normalized world input values.
  */
 export default class Elements {
    /**
     * Raw jQuery-backed form controls used by the app.
     *
-    * @returns {{
-    *    system: {
-    *       current: JQuery,
-    *       destination: JQuery,
-    *       numberOfParsecs: JQuery
-    *    },
-    *    passenger: {
-    *       skillRoll: JQuery
-    *    },
-    *    submit: JQuery
-    * }}
+    * @returns {ElementsInputs}
     */
    get inputs() {
       return {
@@ -34,12 +50,7 @@ export default class Elements {
    /**
     * Parsed current/destination world values and system form submit binding.
     *
-    * @returns {{
-    *    current: { sector: string, hex: string },
-    *    destination: { sector: string, hex: string },
-    *    numberOfParsecs: { number }
-    *    submit: (callback: (event: JQuery.ClickEvent) => Promise<void>|void) => void
-    * }}
+    * @returns {SystemFormValues}
     */
    get system() {
       return {
@@ -55,10 +66,7 @@ export default class Elements {
       }
    }
    /**
-    * @returns {{
-    *    skillRoll: { number }
-    *    skillSubmit: (callback: (event: JQuery.ClickEvent) => Promise<void>|void) => void
-    * }}
+    * @returns {PassengerFormValues}
     */
    get passenger() {
       return {
@@ -71,6 +79,12 @@ export default class Elements {
          }
       }
    }
+
+   /**
+    * Binds the main submit click handler and prevents the form's default submit behavior.
+    *
+    * @param {(event: JQuery.ClickEvent) => Promise<void>|void} callback Submit handler callback.
+    */
    submitPressed(callback) {
       this.inputs.submit.on("click", async (event) => {
          event.preventDefault()
@@ -104,7 +118,7 @@ export default class Elements {
  * Splits a world input value into sector name and hex code.
  *
  * @param {JQuery} ele
- * @returns {{ sector: string, hex: string }}
+ * @returns {WorldFormValue}
  */
 function worldBreakup(ele) {
    const val = ele.val()

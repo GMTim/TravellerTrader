@@ -1,8 +1,23 @@
+/** @typedef {import("../travellerAPI.js").TravellerRemark} TravellerRemark */
+
+/**
+ * @typedef {Record<string, Omit<TravellerRemark, "code">>} TradeCodeLookupTable
+ */
+
 /**
  * Resolves compact trade code strings against trade code metadata loaded from
  * `tradeCodes.json`.
  */
 export default class TradeCodes {
+   /**
+    * Raw space-delimited trade codes, loaded metadata, and a resolver helper.
+    *
+    * @type {{
+    *    codes: string,
+    *    lookup: TradeCodeLookupTable,
+    *    fnLookup: () => TravellerRemark[]
+    * }}
+    */
    private = {
       codes: "",
       lookup: {},
@@ -18,7 +33,7 @@ export default class TradeCodes {
 
    /**
     * @param {string} codes Space-delimited trade codes.
-    * @param {Record<string, object>} lookup Trade code metadata keyed by code.
+    * @param {TradeCodeLookupTable} lookup Trade code metadata keyed by code.
     */
    constructor(codes, lookup) {
       this.private.codes = codes
@@ -28,7 +43,7 @@ export default class TradeCodes {
    /**
     * Expanded trade code records for the current code string.
     *
-    * @returns {Array<{ code: string } & object>}
+    * @returns {TravellerRemark[]}
     */
    get codes() { return this.private.fnLookup() }
 

@@ -1,3 +1,18 @@
+/**
+ * @typedef {import("../travellerAPI.js").TravellerUWPField} TravellerUWPField
+ * @typedef {import("../travellerAPI.js").TravellerUWP} TravellerUWP
+ */
+
+/**
+ * @typedef {object} UWPFieldInfo
+ * @property {number} index Character position in the UWP string.
+ * @property {string} table Lookup table name inside `uwp.json`.
+ */
+
+/**
+ * @typedef {Record<string, Record<string, string>>} UWPLookupTable
+ */
+
 const STARPORT = { index: 0, table: "starport" }
 const SIZE = { index: 1, table: "size" }
 const ATMOSPHERE = { index: 2, table: "atmosphere" }
@@ -11,6 +26,15 @@ const TECH_LEVEL = { index: 8, table: "techLevel" }
  * Parses a UWP string and resolves each character against UWP lookup metadata.
  */
 export default class UWP {
+   /**
+    * Raw UWP string, loaded metadata, and a helper for resolving one component.
+    *
+    * @type {{
+    *    uwp: string,
+    *    lookup: UWPLookupTable,
+    *    fnLookup: (info: UWPFieldInfo) => TravellerUWPField
+    * }}
+    */
    private = {
       uwp: "",
       lookup: {},
@@ -22,50 +46,41 @@ export default class UWP {
 
    /**
     * @param {string} uwp Traveller UWP string.
-    * @param {Record<string, Record<string, string>>} lookup UWP metadata keyed by table and code.
+    * @param {UWPLookupTable} lookup UWP metadata keyed by table and code.
     */
    constructor(uwp, lookup) {
       this.private.uwp = uwp
       this.private.lookup = lookup
    }
 
-   /** @returns {{ code: string, description: string }} */
+   /** @returns {TravellerUWPField} */
    get starport() { return this.private.fnLookup(STARPORT) }
 
-   /** @returns {{ code: string, description: string }} */
+   /** @returns {TravellerUWPField} */
    get size() { return this.private.fnLookup(SIZE) }
 
-   /** @returns {{ code: string, description: string }} */
+   /** @returns {TravellerUWPField} */
    get atmosphere() { return this.private.fnLookup(ATMOSPHERE) }
 
-   /** @returns {{ code: string, description: string }} */
+   /** @returns {TravellerUWPField} */
    get hydrographics() { return this.private.fnLookup(HYDROGRAPHICS) }
 
-   /** @returns {{ code: string, description: string }} */
+   /** @returns {TravellerUWPField} */
    get population() { return this.private.fnLookup(POPULATION) }
 
-   /** @returns {{ code: string, description: string }} */
+   /** @returns {TravellerUWPField} */
    get government() { return this.private.fnLookup(GOVERNMENT) }
 
-   /** @returns {{ code: string, description: string }} */
+   /** @returns {TravellerUWPField} */
    get lawLevel() { return this.private.fnLookup(LAW_LEVEL) }
 
-   /** @returns {{ code: string, description: string }} */
+   /** @returns {TravellerUWPField} */
    get techLevel() { return this.private.fnLookup(TECH_LEVEL) }
 
    /**
     * Fully expanded UWP components.
     *
-    * @returns {{
-    *    starport: { code: string, description: string },
-    *    size: { code: string, description: string },
-    *    atmosphere: { code: string, description: string },
-    *    hydrographics: { code: string, description: string },
-    *    population: { code: string, description: string },
-    *    government: { code: string, description: string },
-    *    lawLevel: { code: string, description: string },
-    *    techLevel: { code: string, description: string }
-    * }}
+    * @returns {TravellerUWP}
     */
    get uwp() {
       return {

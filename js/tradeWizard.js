@@ -1,6 +1,12 @@
 import Elements from "./elements.js"
+import PassengerRoller from "./rollers/passengerRoller.js"
 import TravellerAPI from "./travellerAPI.js"
 import DiceRoller from "./utilities/DiceRoller.js"
+
+/**
+ * @typedef {import("./rollers/passengerRoller.js").PassengerManifest} PassengerManifest
+ * @typedef {import("./travellerAPI.js").TravellerWorld} TravellerWorld
+ */
 
 /**
  * Coordinates world lookup and passenger roll calculation from the UI.
@@ -20,16 +26,16 @@ export default class TradeWizard {
       eles: Elements.create(),
       roller: DiceRoller.create()
    }
-   /** @type {*} */
+   /** @type {TravellerWorld|null} */
    currentWorld
-   /** @type {*} */
+   /** @type {TravellerWorld|null} */
    destinationWorld
    /** @type {number} */
    numberOfParsecs
    /** @type {number} */
-   numberOfJumps
-   /** @type {number} */
    passengerSkillCheck
+   /** @type {PassengerManifest|null} */
+   passengers = null
 
    /**
     * Binds submit handling for loading world data and generating passenger rolls.
@@ -38,6 +44,8 @@ export default class TradeWizard {
       this.private.eles.submitPressed(async _ => {
          await this.getWorlds()
          this.getPassengers()
+         this.passengers = PassengerRoller.create(this.currentWorld, this.destinationWorld, this.numberOfParsecs, this.passengerSkillCheck).roll().passengers
+         console.log(JSON.stringify(this.passengers, null, 3))
       })
    }
 
@@ -57,12 +65,13 @@ export default class TradeWizard {
    }
 
    /**
-    * Reads the passenger skill modifier, performs a dice roll, and renders it.
+    * Reads the passenger skill modifier from the UI.
+    *
+    * @returns {TradeWizard}
     */
    getPassengers() {
       this.passengerSkillCheck = this.private.eles.passenger.skillRoll
-      this.private.eles.temp = this.passengerSkillCheck
-      this.private.eles.temp = JSON.stringify(this.private.roller.roll(this.passengerSkillCheck), null, 3)
+      return this
    }
 
    /**
@@ -70,43 +79,5 @@ export default class TradeWizard {
     */
    static create() {
       return new TradeWizard()
-   }
-}
-
-/**
- * Stores passenger roll context for a route between two worlds.
- */
-class PassengerRoller {
-   /** @type {*} */
-   currentWorld
-   /** @type {*} */
-   destinationWorld
-   /** @type {number} */
-   numberOfParsecs
-   /** @type {number} */
-   skillCheck
-
-   /**
-    * @param {*} currentWorld
-    * @param {*} destinationWorld
-    * @param {number} numberOfParsecs
-    * @param {number} skillCheck
-    */
-   constructor(currentWorld, destinationWorld, numberOfParsecs, skillCheck) {
-      this.currentWorld = currentWorld
-      this.destinationWorld = destinationWorld
-      this.numberOfParsecs = numberOfParsecs
-      this.skillCheck = skillCheck
-   }
-
-   /**
-    * @param {*} currentWorld
-    * @param {*} destinationWorld
-    * @param {number} numberOfParsecs
-    * @param {number} skillCheck
-    * @returns {PassengerRoller}
-    */
-   static create(currentWorld, destinationWorld, numberOfParsecs, skillCheck) {
-      return new PassengerRoller(currentWorld, destinationWorld, numberOfParsecs, skillCheck)
    }
 }

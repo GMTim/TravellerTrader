@@ -2,6 +2,14 @@
  * Builds URLs from a template by replacing wildcard tokens like `{id}`.
  */
 export default class URLWildcardMapper {
+   /**
+    * Split URL template segments and their current replacement values.
+    *
+    * @type {{
+    *    baseURLParts: string[],
+    *    updatedURL: string[]
+    * }}
+    */
    private = { baseURLParts: [], updatedURL: [] }
 
    /**
