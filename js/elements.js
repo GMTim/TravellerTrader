@@ -9,6 +9,7 @@ export default class Elements {
     *    system: {
     *       current: JQuery,
     *       destination: JQuery,
+    *       numberOfJumps: JQuery,
     *       submit: JQuery
     *    },
     *    passenger: {
@@ -22,6 +23,7 @@ export default class Elements {
          system: {
             current: $("#currentWorld"),
             destination: $("#destinationWorld"),
+            numberOfJumps: $("#destinationWorld"),
             submit: $("#systemsSubmit")
          },
          passenger: {
@@ -37,6 +39,7 @@ export default class Elements {
     * @returns {{
     *    current: { sector: string, hex: string },
     *    destination: { sector: string, hex: string },
+    *    numberOfJumps: { number }
     *    submit: (callback: (event: JQuery.ClickEvent) => Promise<void>|void) => void
     * }}
     */
@@ -50,6 +53,7 @@ export default class Elements {
             sector: worldBreakup(this.inputs.system.destination).sector,
             hex: worldBreakup(this.inputs.system.destination).hex
          },
+         numberOfJumps: Number(this.inputs.system.numberOfJumps.val()),
          submit: (callback) => {
             this.inputs.system.submit.on("click", async (event) => {
                event.preventDefault()
@@ -58,6 +62,12 @@ export default class Elements {
          }
       }
    }
+   /**
+    * @returns {{
+    *    skillRoll: { number }
+    *    skillSubmit: (callback: (event: JQuery.ClickEvent) => Promise<void>|void) => void
+    * }}
+    */
    get passenger() {
       return {
          skillRoll: Number(this.inputs.passenger.skillRoll.val()),
