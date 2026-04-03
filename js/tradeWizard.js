@@ -8,7 +8,11 @@ export default class TradeWizard {
    }
    currentWorld
    destinationWorld
-   constructor() { }
+   passengerSkillCheck
+   constructor() {
+      this.private.eles.system.submit(async _ => await this.getWorlds())
+      this.private.eles.passenger.skillSubmit(_ => this.getPassengers())
+   }
    async getWorlds() {
       const api = this.private.api
       const current = this.private.eles.system.current
@@ -16,6 +20,10 @@ export default class TradeWizard {
       const destination = this.private.eles.system.current
       this.destinationWorld = await api.getWorld(destination.sector, destination.hex)
       return this
+   }
+   getPassengers() {
+      this.passengerSkillCheck = this.private.eles.passenger.skillRoll
+      this.private.eles.temp = this.passengerSkillCheck
    }
    static create() {
       return new TradeWizard()

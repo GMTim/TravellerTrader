@@ -12,6 +12,8 @@
    <main class="container">
       <h1 class="">Traveller Cargo Finder</h1>
       <form>
+         <hr />
+         <h3>World Selection</h3>
          <fieldset>
             <label>
                Current World
@@ -24,7 +26,19 @@
             <button id="systemsSubmit">Submit</button>
          </fieldset>
       </form>
-      <div id="temp"></div>
+      <form>
+         <hr />
+         <h3>Passengers</h3>
+         <fieldset>
+            <label>
+               Roll Broker or Carouse or Streetwise
+               <input id="passengerSkillRoll" type="number" />
+            </label>
+            <button id="passengerSkillSubmit">Submit</button>
+         </fieldset>
+      </form>
+      <div id="temp">
+      </div>
    </main>
    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
    <script src="js/main.js" type="module"></script>

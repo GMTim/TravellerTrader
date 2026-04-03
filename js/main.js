@@ -7,11 +7,9 @@ $(async () => {
 
 class Main {
    elements = Elements.create()
+   tradeWizard
    constructor() {
-      this.elements.system.submit(async _ => {
-         const tw = await TradeWizard.create().getWorlds()
-         this.elements.temp = JSON.stringify(tw.currentWorld) + "\n" + JSON.stringify(tw.destinationWorld)
-      })
+      this.tradeWizard = TradeWizard.create()
    }
    static create() {
       return new Main()

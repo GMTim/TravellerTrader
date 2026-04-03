@@ -10,6 +10,10 @@ export default class Elements {
     *       current: JQuery,
     *       destination: JQuery,
     *       submit: JQuery
+    *    },
+    *    passenger: {
+    *       skillRoll: JQuery,
+    *       skillSubmit: JQuery
     *    }
     * }}
     */
@@ -19,6 +23,10 @@ export default class Elements {
             current: $("#currentWorld"),
             destination: $("#destinationWorld"),
             submit: $("#systemsSubmit")
+         },
+         passenger: {
+            skillRoll: $("#passengerSkillRoll"),
+            skillSubmit: $("#passengerSkillSubmit")
          }
       }
    }
@@ -29,7 +37,7 @@ export default class Elements {
     * @returns {{
     *    current: { sector: string, hex: string },
     *    destination: { sector: string, hex: string },
-    *    submit: (callback: Function) => void
+    *    submit: (callback: (event: JQuery.ClickEvent) => Promise<void>|void) => void
     * }}
     */
    get system() {
@@ -50,11 +58,30 @@ export default class Elements {
          }
       }
    }
+   get passenger() {
+      return {
+         skillRoll: Number(this.inputs.passenger.skillRoll.val()),
+         skillSubmit: (callback) => {
+            this.inputs.passenger.skillSubmit.on("click", async (event) => {
+               event.preventDefault()
+               await callback(event)
+            })
+         }
+      }
+   }
 
-   /** @returns {string} */
+   /**
+    * Current text rendered into the temporary output container.
+    *
+    * @returns {string}
+    */
    get temp() { return $("#temp").text() }
 
-   /** @param {string} val */
+   /**
+    * Replaces the temporary output container text.
+    *
+    * @param {string} val
+    */
    set temp(val) { $("#temp").text(val) }
 
    /**
