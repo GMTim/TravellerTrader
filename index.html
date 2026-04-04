@@ -6,36 +6,62 @@
    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
    <title>Traveller Cargo Finder</title>
    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css" />
+   <link rel="stylesheet" href="css/main.css" />
 </head>
 
 <body>
    <main class="container">
       <h1 class="">Traveller Cargo Finder</h1>
-      <form>
-         <fieldset>
-            <hr />
-            <h3>World Selection</h3>
-            <label>
-               Current World
-               <input id="currentWorld" type="text" />
-            </label>
-            <label>
-               Destination World
-               <input id="destinationWorld" type="text" />
-            </label>
-            <label>
-               Number Of Jumps
-               <input id="numberOfParsecs" type="number" />
-            </label>
-            <hr />
-            <h3>Passengers</h3>
-            <label>
-               Roll Broker or Carouse or Streetwise
-               <input id="passengerSkillRoll" type="number" />
-            </label>
-            <button id="submit">Submit</button>
-         </fieldset>
-      </form>
+      <hr />
+      <div class="grid-body">
+         <div class="sidebar">
+            <form>
+               <fieldset>
+                  <h3>World Selection</h3>
+                  <label>
+                     Current World
+                     <input id="currentWorld" type="text" />
+                  </label>
+                  <label>
+                     Destination World
+                     <input id="destinationWorld" type="text" />
+                  </label>
+                  <label>
+                     Number Of Jumps
+                     <input id="numberOfParsecs" type="number" />
+                  </label>
+                  <hr />
+                  <h3>Passengers</h3>
+                  <label>
+                     Roll Broker or Carouse or Streetwise
+                     <input id="passengerSkillRoll" type="number" />
+                  </label>
+                  <button id="submit">Submit</button>
+               </fieldset>
+            </form>
+         </div>
+         <div class="main-body">
+            <div class="passengers">
+               <h3>Passengers</h3>
+               <div id="passengersHigh">
+                  <div class="top">High Passengers</div>
+                  <div class="bottom">-</div>
+               </div>
+               <div id="passengersMiddle">
+                  <div class="top">Middle Passengers</div>
+                  <div class="bottom">-</div>
+               </div>
+               <div id="passengersBasic">
+                  <div class="top">Basic Passengers</div>
+                  <div class="bottom">-</div>
+               </div>
+               <div id="passengersLow">
+                  <div class="top">Low Passengers</div>
+                  <div class="bottom">-</div>
+               </div>
+            </div>
+         </div>
+      </div>
       <div id="temp">
       </div>
    </main>

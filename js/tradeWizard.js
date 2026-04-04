@@ -45,7 +45,10 @@ export default class TradeWizard {
          await this.getWorlds()
          this.getPassengers()
          this.passengers = PassengerRoller.create(this.currentWorld, this.destinationWorld, this.numberOfParsecs, this.passengerSkillCheck).roll().passengers
-         console.log(JSON.stringify(this.passengers, null, 3))
+         this.private.eles.passenger.high = this.passengers.high.passengerRoll.total
+         this.private.eles.passenger.middle = this.passengers.middle.passengerRoll.total
+         this.private.eles.passenger.basic = this.passengers.basic.passengerRoll.total
+         this.private.eles.passenger.low = this.passengers.low.passengerRoll.total
       })
    }
 

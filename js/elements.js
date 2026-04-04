@@ -14,6 +14,10 @@
 /**
  * @typedef {object} PassengerFormValues
  * @property {number} skillRoll Passenger skill check roll.
+ * @property {number} high
+ * @property {number} middle
+ * @property {number} basic
+ * @property {number} low
  * @property {(callback: (event: JQuery.ClickEvent) => Promise<void>|void) => void} skillSubmit Binds the passenger roll submit handler.
  */
 
@@ -47,6 +51,17 @@ export default class Elements {
       }
    }
 
+   get display() {
+      return {
+         passengers: {
+            high: $("#passengersHigh"),
+            middle: $("#passengersMiddle"),
+            basic: $("#passengersBasic"),
+            low: $("#passengersLow")
+         }
+      }
+   }
+
    /**
     * Parsed current/destination world values and system form submit binding.
     *
@@ -69,15 +84,27 @@ export default class Elements {
     * @returns {PassengerFormValues}
     */
    get passenger() {
-      return {
-         skillRoll: Number(this.inputs.passenger.skillRoll.val()),
-         skillSubmit: (callback) => {
-            this.inputs.passenger.skillSubmit.on("click", async (event) => {
+      class Passenger {
+         /** @type {Elements} */
+         parent
+         constructor(parent) { this.parent = parent }
+         get skillRoll() { return Number(this.parent.inputs.passenger.skillRoll.val()) }
+         get high() { return Number(this.parent.display.passengers.high.children(".bottom").text()) }
+         set high(value) { this.parent.display.passengers.high.children(".bottom").text(value) }
+         get middle() { return Number(this.parent.display.passengers.middle.children(".bottom").text()) }
+         set middle(value) { this.parent.display.passengers.middle.children(".bottom").text(value) }
+         get basic() { return Number(this.parent.display.passengers.basic.children(".bottom").text()) }
+         set basic(value) { this.parent.display.passengers.basic.children(".bottom").text(value) }
+         get low() { return Number(this.parent.display.passengers.low.children(".bottom").text()) }
+         set low(value) { this.parent.display.passengers.low.children(".bottom").text(value) }
+         skillSubmit(callback) {
+            this.parent.inputs.passenger.skillSubmit.on("click", async (event) => {
                event.preventDefault()
                await callback(event)
             })
          }
       }
+      return new Passenger(this)
    }
 
    /**

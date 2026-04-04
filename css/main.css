@@ -1,0 +1,52 @@
+/* * {
+   border: 1px red solid;
+} */
+
+.container {
+   display: grid;
+   grid-auto-rows: minmax(1fr, auto);
+}
+
+.grid-body {
+   display: block;
+}
+
+.passengers div {
+   display: block;
+   border: 1px rgb(71, 71, 71) solid;
+}
+
+@media (min-width: 768px) {
+   .grid-body {
+      display: grid;
+      grid-template-columns: 3fr 9fr;
+      column-gap: 1em;
+   }
+
+   .passengers {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+   }
+
+   .passengers h3 {
+      grid-column: 1 / 5;
+   }
+
+   .passengers div {
+      display: grid;
+      grid-auto-rows: repeat(2, 6fr);
+      column-gap: 0.5em;
+   }
+
+   .top,
+   .bottom {
+      text-align: center;
+   }
+}
+
+.top {
+   font-weight: bold;
+   font-size: medium;
+   color: rgb(71, 71, 71);
+   background-color: rgb(115, 133, 169);
+}
