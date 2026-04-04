@@ -9,18 +9,21 @@
  * @property {WorldFormValue} current Current world lookup values.
  * @property {WorldFormValue} destination Destination world lookup values.
  * @property {number} numberOfParsecs Route distance in parsecs.
- * @property {() => {}} setLoading
- * @property {() => {}} removeLoading
+ * @property {() => void} setLoading Marks the submit button as busy.
+ * @property {() => void} removeLoading Clears the submit button busy state.
  */
 
 /**
  * @typedef {object} PassengerFormValues
  * @property {number} skillRoll Passenger skill check roll.
- * @property {number} high
- * @property {number} middle
- * @property {number} basic
- * @property {number} low
- * @property {(callback: (event: JQuery.ClickEvent) => Promise<void>|void) => void} skillSubmit Binds the passenger roll submit handler.
+ * @property {number} high High passenger count displayed in the UI.
+ * @property {number} middle Middle passenger count displayed in the UI.
+ * @property {number} basic Basic passenger count displayed in the UI.
+ * @property {number} low Low passenger count displayed in the UI.
+ * @property {number|string} highCost High passage cost text.
+ * @property {number|string} middleCost Middle passage cost text.
+ * @property {number|string} basicCost Basic passage cost text.
+ * @property {number|string} lowCost Low passage cost text.
  */
 
 /**
@@ -28,6 +31,11 @@
  * @property {{ current: JQuery, destination: JQuery, numberOfParsecs: JQuery }} system System form inputs.
  * @property {{ skillRoll: JQuery }} passenger Passenger form inputs.
  * @property {JQuery} submit Route submit button.
+ */
+
+/**
+ * @typedef {object} ElementsDisplay
+ * @property {{ high: JQuery, middle: JQuery, basic: JQuery, low: JQuery }} passengers Passenger output containers.
  */
 
 /**
@@ -53,6 +61,11 @@ export default class Elements {
       }
    }
 
+   /**
+    * Raw jQuery-backed output elements used by the app.
+    *
+    * @returns {ElementsDisplay}
+    */
    get display() {
       return {
          passengers: {
@@ -88,26 +101,67 @@ export default class Elements {
     * @returns {PassengerFormValues}
     */
    get passenger() {
+      /**
+       * Reads and writes passenger result values in the UI.
+       */
       class Passenger {
          /** @type {Elements} */
          parent
+
+         /**
+          * @param {Elements} parent Parent UI accessor.
+          */
          constructor(parent) { this.parent = parent }
+
+         /** @returns {number} */
          get skillRoll() { return Number(this.parent.inputs.passenger.skillRoll.val()) }
+
+         /** @returns {number} */
          get high() { return Number(this.parent.display.passengers.high.children(".bottom").text()) }
+
+         /** @param {number} value */
          set high(value) { this.parent.display.passengers.high.children(".amount").text(value) }
+
+         /** @returns {number} */
          get middle() { return Number(this.parent.display.passengers.middle.children(".amount").text()) }
+
+         /** @param {number} value */
          set middle(value) { this.parent.display.passengers.middle.children(".amount").text(value) }
+
+         /** @returns {number} */
          get basic() { return Number(this.parent.display.passengers.basic.children(".amount").text()) }
+
+         /** @param {number} value */
          set basic(value) { this.parent.display.passengers.basic.children(".amount").text(value) }
+
+         /** @returns {number} */
          get low() { return Number(this.parent.display.passengers.low.children(".amount").text()) }
+
+         /** @param {number} value */
          set low(value) { this.parent.display.passengers.low.children(".amount").text(value) }
+
+         /** @returns {number} */
          get highCost() { return Number(this.parent.display.passengers.high.children(".cost").text()) }
+
+         /** @param {string|number} value */
          set highCost(value) { this.parent.display.passengers.high.children(".cost").text(value) }
+
+         /** @returns {number} */
          get middleCost() { return Number(this.parent.display.passengers.middle.children(".cost").text()) }
+
+         /** @param {string|number} value */
          set middleCost(value) { this.parent.display.passengers.middle.children(".cost").text(value) }
+
+         /** @returns {number} */
          get basicCost() { return Number(this.parent.display.passengers.basic.children(".cost").text()) }
+
+         /** @param {string|number} value */
          set basicCost(value) { this.parent.display.passengers.basic.children(".cost").text(value) }
+
+         /** @returns {number} */
          get lowCost() { return Number(this.parent.display.passengers.low.children(".cost").text()) }
+
+         /** @param {string|number} value */
          set lowCost(value) { this.parent.display.passengers.low.children(".cost").text(value) }
       }
       return new Passenger(this)

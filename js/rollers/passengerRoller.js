@@ -14,11 +14,33 @@ import DiceRoller from "../utilities/DiceRoller.js"
  */
 
 /**
+ * @typedef {object} PassengerPriceTable
+ * @property {number} high High passage ticket price in credits.
+ * @property {number} middle Middle passage ticket price in credits.
+ * @property {number} basic Basic passage ticket price in credits.
+ * @property {number} low Low passage ticket price in credits.
+ */
+
+/**
+ * @typedef {object} FormattedPassengerPriceTable
+ * @property {string} high Formatted high passage ticket price.
+ * @property {string} middle Formatted middle passage ticket price.
+ * @property {string} basic Formatted basic passage ticket price.
+ * @property {string} low Formatted low passage ticket price.
+ */
+
+/**
+ * @typedef {object} PassengerEntry
+ * @property {PassengerRollSummary} amount Passenger count roll details.
+ * @property {string} cost Formatted passage ticket price.
+ */
+
+/**
  * @typedef {object} PassengerManifest
- * @property {PassengerRollSummary|null} high High passage passenger result.
- * @property {PassengerRollSummary|null} middle Middle passage passenger result.
- * @property {PassengerRollSummary|null} basic Basic passage passenger result.
- * @property {PassengerRollSummary|null} low Low passage passenger result.
+ * @property {PassengerEntry|null} high High passage passenger result.
+ * @property {PassengerEntry|null} middle Middle passage passenger result.
+ * @property {PassengerEntry|null} basic Basic passage passenger result.
+ * @property {PassengerEntry|null} low Low passage passenger result.
  */
 
 /**
@@ -189,6 +211,7 @@ export default class PassengerRoller {
    /** @returns {number} */
    get fullDM() { return this.effect + this.currentWorldDM + this.destinationWorldDM + this.parsecsDM }
 
+   /** @returns {PassengerPriceTable} */
    get passengerPrice() {
       const passengerPriceTable = {
          1: { high: 9000, middle: 6500, basic: 2000, low: 700 },
@@ -200,6 +223,7 @@ export default class PassengerRoller {
       }
       return passengerPriceTable[this.numberOfParsecs] ?? passengerPriceTable[6]
    }
+   /** @returns {FormattedPassengerPriceTable} */
    get formattedPassengerPrice() {
       const format = (price) => `Cr${price.toLocaleString("en-US")}`
       const price = this.passengerPrice
