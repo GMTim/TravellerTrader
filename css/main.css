@@ -11,9 +11,13 @@
    display: block;
 }
 
-.passengers div {
+#passengers div {
    display: block;
    border: 1px rgb(71, 71, 71) solid;
+}
+
+.main-body>div {
+   margin-top: 1em;
 }
 
 @media (min-width: 768px) {
@@ -23,16 +27,24 @@
       column-gap: 1em;
    }
 
-   .passengers {
+   .main-body>div:first-child {
+      margin-top: 0em;
+   }
+
+   .main-body>div:not(:first-child) {
+      margin-top: 1em;
+   }
+
+   #passengers {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
    }
 
-   .passengers h3 {
+   #passengers h3 {
       grid-column: 1 / 5;
    }
 
-   .passengers div {
+   #passengers div {
       display: grid;
       grid-auto-rows: repeat(3, 4fr);
       column-gap: 0.5em;
