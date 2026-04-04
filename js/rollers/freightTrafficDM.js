@@ -5,6 +5,94 @@
  */
 export default class FreightTrafficDM {
    /**
+    * World-specific freight DM helpers.
+    *
+    * @type {{
+    *    worldDM: (world: TravellerWorld|null) => number,
+    *    worldPopDM: (world: TravellerWorld|null) => number,
+    *    worldPortDM: (world: TravellerWorld|null) => number,
+    *    worldTechDM: (world: TravellerWorld|null) => number,
+    *    worldZoneDM: (world: TravellerWorld|null) => number
+    * }}
+    */
+   private = {
+      /**
+       * Calculates the total freight DM for a world.
+       *
+       * @param {TravellerWorld|null} world
+       * @returns {number}
+       */
+      worldDM: (world) => {
+         const p = this.private
+         return p.worldPopDM(world) + p.worldPortDM(world) + p.worldTechDM(world) + p.worldZoneDM(world)
+      },
+      /**
+       * Returns the population-based freight DM for a world.
+       *
+       * @param {TravellerWorld|null} world
+       * @returns {number}
+       */
+      worldPopDM: (world) => {
+         const popDM = {
+            "1": -4,
+            "6": 2,
+            "7": 2,
+            "8": 4,
+         }
+         const pop = world.UWP.population
+         const code = pop.lessThan("1") ? "1" : pop.greaterThan("8") ? "8" : pop.code
+         return popDM[code] ?? 0
+      },
+      /**
+       * Returns the starport-based freight DM for a world.
+       *
+       * @param {TravellerWorld|null} world
+       * @returns {number}
+       */
+      worldPortDM: (world) => {
+         const portDM = {
+            "A": 2,
+            "B": 1,
+            "E": -1,
+            "X": -3,
+         }
+         return portDM[world.UWP.starport.code] ?? 0
+      },
+      /**
+       * Returns the tech-level-based freight DM for a world.
+       *
+       * @param {TravellerWorld|null} world
+       * @returns {number}
+       */
+      worldTechDM: (world) => {
+         const techDM = {
+            "6": -1,
+            "9": 4
+         }
+         const tech = world.UWP.techLevel
+         const code = tech.lessThan("6") ? "6" : tech.greaterThan("9") ? "9" : tech.code
+         return techDM[code] ?? 0
+      },
+      /**
+       * Returns the travel-zone freight DM for a world.
+       *
+       * @param {TravellerWorld|null} world
+       * @returns {number}
+       */
+      worldZoneDM: (world) => {
+         return world.Zone === "A" ? -2 : world.Zone === "R" ? -6 : 0
+      }
+   }
+   /** @type {TravellerWorld|null} */
+   currentWorld
+   /** @type {TravellerWorld|null} */
+   destinationWorld
+   /** @type {number} */
+   numberOfParsecs
+   /** @type {number} */
+   skillCheck
+
+   /**
     * Creates a freight traffic DM calculator.
     *
     * @param {TravellerWorld|null} currentWorld Current world data.
@@ -13,8 +101,29 @@ export default class FreightTrafficDM {
     * @param {number} skillCheck Broker or freight handling skill check.
     */
    constructor(currentWorld, destinationWorld, numberOfParsecs, skillCheck) {
-
+      this.currentWorld = currentWorld
+      this.destinationWorld = destinationWorld
+      this.numberOfParsecs = numberOfParsecs
+      this.skillCheck = skillCheck
    }
+
+   /** @returns {number} */
+   get currentWorldDM() { return this.private.worldDM(this.currentWorldDM) }
+
+   /** @returns {number} */
+   get destinationWorldDM() { return this.private.worldDM(this.destinationWorldDM) }
+
+   /** @returns {number} */
+   get parsecDM() { return this.numberOfParsecs }
+
+   /** @returns {number} */
+   get majorCargoDM() { return -4 }
+
+   /** @returns {number} */
+   get incidentalCargoDM() { return 2 }
+
+   /** @returns {number} */
+   get totalDM() { this.currentWorldDM + this.destinationWorldDM + this.parsecDM }
 
    /**
     * Creates a freight traffic DM calculator.

@@ -9,6 +9,10 @@ const HEX = "{HEX}"
  * @typedef {object} TravellerUWPField
  * @property {string} code
  * @property {string} description
+ * @property {() => number} toNumber
+ * @property {(otherCode: string) => number} compareTo
+ * @property {(otherCode: string) => boolean} greaterThan
+ * @property {(otherCode: string) => boolean} lessThan
  */
 
 /**
