@@ -94,13 +94,21 @@ export default class Elements {
          constructor(parent) { this.parent = parent }
          get skillRoll() { return Number(this.parent.inputs.passenger.skillRoll.val()) }
          get high() { return Number(this.parent.display.passengers.high.children(".bottom").text()) }
-         set high(value) { this.parent.display.passengers.high.children(".bottom").text(value) }
-         get middle() { return Number(this.parent.display.passengers.middle.children(".bottom").text()) }
-         set middle(value) { this.parent.display.passengers.middle.children(".bottom").text(value) }
-         get basic() { return Number(this.parent.display.passengers.basic.children(".bottom").text()) }
-         set basic(value) { this.parent.display.passengers.basic.children(".bottom").text(value) }
-         get low() { return Number(this.parent.display.passengers.low.children(".bottom").text()) }
-         set low(value) { this.parent.display.passengers.low.children(".bottom").text(value) }
+         set high(value) { this.parent.display.passengers.high.children(".amount").text(value) }
+         get middle() { return Number(this.parent.display.passengers.middle.children(".amount").text()) }
+         set middle(value) { this.parent.display.passengers.middle.children(".amount").text(value) }
+         get basic() { return Number(this.parent.display.passengers.basic.children(".amount").text()) }
+         set basic(value) { this.parent.display.passengers.basic.children(".amount").text(value) }
+         get low() { return Number(this.parent.display.passengers.low.children(".amount").text()) }
+         set low(value) { this.parent.display.passengers.low.children(".amount").text(value) }
+         get highCost() { return Number(this.parent.display.passengers.high.children(".cost").text()) }
+         set highCost(value) { this.parent.display.passengers.high.children(".cost").text(value) }
+         get middleCost() { return Number(this.parent.display.passengers.middle.children(".cost").text()) }
+         set middleCost(value) { this.parent.display.passengers.middle.children(".cost").text(value) }
+         get basicCost() { return Number(this.parent.display.passengers.basic.children(".cost").text()) }
+         set basicCost(value) { this.parent.display.passengers.basic.children(".cost").text(value) }
+         get lowCost() { return Number(this.parent.display.passengers.low.children(".cost").text()) }
+         set lowCost(value) { this.parent.display.passengers.low.children(".cost").text(value) }
       }
       return new Passenger(this)
    }

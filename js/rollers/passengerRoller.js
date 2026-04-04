@@ -189,6 +189,23 @@ export default class PassengerRoller {
    /** @returns {number} */
    get fullDM() { return this.effect + this.currentWorldDM + this.destinationWorldDM + this.parsecsDM }
 
+   get passengerPrice() {
+      const passengerPriceTable = {
+         1: { high: 9000, middle: 6500, basic: 2000, low: 700 },
+         2: { high: 14000, middle: 10000, basic: 3000, low: 1300 },
+         3: { high: 21000, middle: 14000, basic: 5000, low: 2200 },
+         4: { high: 34000, middle: 23000, basic: 8000, low: 3900 },
+         5: { high: 60000, middle: 40000, basic: 14000, low: 7200 },
+         6: { high: 210000, middle: 130000, basic: 55000, low: 27000 },
+      }
+      return passengerPriceTable[this.numberOfParsecs] ?? passengerPriceTable[6]
+   }
+   get formattedPassengerPrice() {
+      const format = (price) => `Cr${price.toLocaleString("en-US")}`
+      const price = this.passengerPrice
+      return { high: format(price.high), middle: format(price.middle), basic: format(price.basic), low: format(price.low) }
+   }
+
    /**
     * Rolls each passenger class and stores the resulting passenger manifest.
     *
@@ -205,10 +222,10 @@ export default class PassengerRoller {
          const passengerRoll = this.private.diceRoller.roll(undefined, passengerDice)
          return { roll, passengerDice, passengerRoll }
       }
-      this.passengers.high = find(this.fullDM + this.highPassengerDM)
-      this.passengers.middle = find(this.fullDM)
-      this.passengers.basic = find(this.fullDM)
-      this.passengers.low = find(this.fullDM + this.lowPassengerDM)
+      this.passengers.high = { amount: find(this.fullDM + this.highPassengerDM), cost: this.formattedPassengerPrice.high }
+      this.passengers.middle = { amount: find(this.fullDM), cost: this.formattedPassengerPrice.middle }
+      this.passengers.basic = { amount: find(this.fullDM), cost: this.formattedPassengerPrice.basic }
+      this.passengers.low = { amount: find(this.fullDM + this.lowPassengerDM), cost: this.formattedPassengerPrice.low }
       return this
    }
    /**

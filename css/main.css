@@ -34,7 +34,7 @@
 
    .passengers div {
       display: grid;
-      grid-auto-rows: repeat(2, 6fr);
+      grid-auto-rows: repeat(3, 4fr);
       column-gap: 0.5em;
    }
 
@@ -47,7 +47,7 @@
 .top {
    font-weight: bold;
    font-size: medium;
-   color: rgb(71, 71, 71);
+   color: rgb(248, 202, 185);
    background-color: rgb(115, 133, 169);
 }
 

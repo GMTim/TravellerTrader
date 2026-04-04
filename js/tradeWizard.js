@@ -42,15 +42,20 @@ export default class TradeWizard {
     */
    constructor() {
       this.private.eles.submitPressed(async _ => {
-         this.private.eles.system.setLoading()
+         const eles = this.private.eles
+         eles.system.setLoading()
          await this.getWorlds()
          this.getPassengers()
          this.passengers = PassengerRoller.create(this.currentWorld, this.destinationWorld, this.numberOfParsecs, this.passengerSkillCheck).roll().passengers
-         this.private.eles.passenger.high = this.passengers.high.passengerRoll.total
-         this.private.eles.passenger.middle = this.passengers.middle.passengerRoll.total
-         this.private.eles.passenger.basic = this.passengers.basic.passengerRoll.total
-         this.private.eles.passenger.low = this.passengers.low.passengerRoll.total
-         this.private.eles.system.removeLoading()
+         eles.passenger.high = this.passengers.high.amount.passengerRoll.total
+         eles.passenger.middle = this.passengers.middle.amount.passengerRoll.total
+         eles.passenger.basic = this.passengers.basic.amount.passengerRoll.total
+         eles.passenger.low = this.passengers.low.amount.passengerRoll.total
+         eles.passenger.highCost = this.passengers.high.cost
+         eles.passenger.middleCost = this.passengers.middle.cost
+         eles.passenger.basicCost = this.passengers.basic.cost
+         eles.passenger.lowCost = this.passengers.low.cost
+         eles.system.removeLoading()
       })
    }
 
