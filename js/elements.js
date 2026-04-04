@@ -9,6 +9,8 @@
  * @property {WorldFormValue} current Current world lookup values.
  * @property {WorldFormValue} destination Destination world lookup values.
  * @property {number} numberOfParsecs Route distance in parsecs.
+ * @property {() => {}} setLoading
+ * @property {() => {}} removeLoading
  */
 
 /**
@@ -77,7 +79,9 @@ export default class Elements {
             sector: worldBreakup(this.inputs.system.destination).sector,
             hex: worldBreakup(this.inputs.system.destination).hex
          },
-         numberOfParsecs: Number(this.inputs.system.numberOfParsecs.val())
+         numberOfParsecs: Number(this.inputs.system.numberOfParsecs.val()),
+         setLoading: () => { this.inputs.submit.attr("aria-busy", true) },
+         removeLoading: () => { this.inputs.submit.attr("aria-busy", false) }
       }
    }
    /**
@@ -97,12 +101,6 @@ export default class Elements {
          set basic(value) { this.parent.display.passengers.basic.children(".bottom").text(value) }
          get low() { return Number(this.parent.display.passengers.low.children(".bottom").text()) }
          set low(value) { this.parent.display.passengers.low.children(".bottom").text(value) }
-         skillSubmit(callback) {
-            this.parent.inputs.passenger.skillSubmit.on("click", async (event) => {
-               event.preventDefault()
-               await callback(event)
-            })
-         }
       }
       return new Passenger(this)
    }

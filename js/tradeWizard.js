@@ -42,6 +42,7 @@ export default class TradeWizard {
     */
    constructor() {
       this.private.eles.submitPressed(async _ => {
+         this.private.eles.system.setLoading()
          await this.getWorlds()
          this.getPassengers()
          this.passengers = PassengerRoller.create(this.currentWorld, this.destinationWorld, this.numberOfParsecs, this.passengerSkillCheck).roll().passengers
@@ -49,6 +50,7 @@ export default class TradeWizard {
          this.private.eles.passenger.middle = this.passengers.middle.passengerRoll.total
          this.private.eles.passenger.basic = this.passengers.basic.passengerRoll.total
          this.private.eles.passenger.low = this.passengers.low.passengerRoll.total
+         this.private.eles.system.removeLoading()
       })
    }
 
