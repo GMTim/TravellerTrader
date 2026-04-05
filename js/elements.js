@@ -4,6 +4,8 @@
  * @property {string} hex Four-digit world hex.
  */
 
+/** @typedef {import("./rollers/cargoRoller.js").CargoLotValue} CargoLotValue */
+
 /**
  * @typedef {object} SystemFormValues
  * @property {WorldFormValue} current Current world lookup values.
@@ -36,12 +38,9 @@
  * @property {number} major Number of major cargo lots displayed in the UI.
  * @property {number} minor Number of minor cargo lots displayed in the UI.
  * @property {number} incidental Number of incidental cargo lots displayed in the UI.
- * @property {number} majorTonnage Major cargo tonnage displayed in the UI.
- * @property {number} minorTonnage Minor cargo tonnage displayed in the UI.
- * @property {number} incidentalTonnage Incidental cargo tonnage displayed in the UI.
- * @property {string} majorCost Major cargo cost text.
- * @property {string} minorCost Minor cargo cost text.
- * @property {string} incidentalCost Incidental cargo cost text.
+ * @property {CargoLotValue[]} majorLots Major cargo lot rows rendered in the UI.
+ * @property {CargoLotValue[]} minorLots Minor cargo lot rows rendered in the UI.
+ * @property {CargoLotValue[]} incidentalLots Incidental cargo lot rows rendered in the UI.
  */
 
 /**
@@ -86,7 +85,7 @@ export default class Elements {
             $(`label[for="${id}"]`).text("No")
          }
       }
-      this.inputs.mail.isShipArmed.on("change", (event) => {
+      this.inputs.mail.isShipArmed.on("change", (_event) => {
          check()
       })
       check()
@@ -184,52 +183,36 @@ export default class Elements {
 
          /** @returns {number} */
          get skillRoll() { return Number(this.parent.inputs.passenger.skillRoll.val()) }
-
          /** @returns {number} */
          get high() { return Number(this.parent.display.passengers.high.children(".bottom").text()) }
-
          /** @param {number} value */
          set high(value) { this.parent.display.passengers.high.children(".amount").text(value) }
-
          /** @returns {number} */
          get middle() { return Number(this.parent.display.passengers.middle.children(".amount").text()) }
-
          /** @param {number} value */
          set middle(value) { this.parent.display.passengers.middle.children(".amount").text(value) }
-
          /** @returns {number} */
          get basic() { return Number(this.parent.display.passengers.basic.children(".amount").text()) }
-
          /** @param {number} value */
          set basic(value) { this.parent.display.passengers.basic.children(".amount").text(value) }
-
          /** @returns {number} */
          get low() { return Number(this.parent.display.passengers.low.children(".amount").text()) }
-
          /** @param {number} value */
          set low(value) { this.parent.display.passengers.low.children(".amount").text(value) }
-
          /** @returns {number} */
          get highCost() { return Number(this.parent.display.passengers.high.children(".cost").text()) }
-
          /** @param {string|number} value */
          set highCost(value) { this.parent.display.passengers.high.children(".cost").text(value) }
-
          /** @returns {number} */
          get middleCost() { return Number(this.parent.display.passengers.middle.children(".cost").text()) }
-
          /** @param {string|number} value */
          set middleCost(value) { this.parent.display.passengers.middle.children(".cost").text(value) }
-
          /** @returns {number} */
          get basicCost() { return Number(this.parent.display.passengers.basic.children(".cost").text()) }
-
          /** @param {string|number} value */
          set basicCost(value) { this.parent.display.passengers.basic.children(".cost").text(value) }
-
          /** @returns {number} */
          get lowCost() { return Number(this.parent.display.passengers.low.children(".cost").text()) }
-
          /** @param {string|number} value */
          set lowCost(value) { this.parent.display.passengers.low.children(".cost").text(value) }
       }
@@ -300,8 +283,19 @@ export default class Elements {
     */
    get cargo() {
       const cargo = this.display.cargo
+      /** @type {JQuery<HTMLElement>} */
+      const lotDisplay = $(`<div><div class="start"></div><div class="end"></div></div>`)
+      /**
+       * Reads or updates one cargo display field.
+       *
+       * @param {JQuery} ele
+       * @param {string} target
+       * @param {string|number} [value]
+       * @param {string} [postFix]
+       * @returns {string}
+       */
       const update = (ele, target, value, postFix) => {
-         const e = cargo[ele].children(`.${target}`)
+         const e = ele.children(`.${target}`)
          if (value) {
             if (postFix) {
                postFix = ` ${postFix}`
@@ -313,9 +307,33 @@ export default class Elements {
          }
          return e.text()
       }
-      const major = (target, value, postFix) => update("major", target, value, postFix)
-      const minor = (target, value, postFix) => update("minor", target, value, postFix)
-      const incidental = (target, value, postFix) => update("incidental", target, value, postFix)
+      /**
+       * Removes all rendered cargo lot rows from a container.
+       *
+       * @param {JQuery} ele
+       * @returns {void}
+       */
+      const clear = (ele) => { ele.children().remove() }
+      const major = (target, value, postFix) => update(cargo.major, target, value, postFix)
+      const minor = (target, value, postFix) => update(cargo.minor, target, value, postFix)
+      const incidental = (target, value, postFix) => update(cargo.incidental, target, value, postFix)
+      /**
+       * Replaces a cargo section's rendered lot rows.
+       *
+       * @param {JQuery} ele
+       * @param {CargoLotValue[]} lots
+       * @returns {void}
+       */
+      const updateLots = (ele, lots) => {
+         const t = ele.children(".lot-container")
+         clear(t)
+         for (const value of lots) {
+            const ele = lotDisplay.clone()
+            update(ele, "start", value.tonnage, "Ton")
+            update(ele, "end", value.cost)
+            t.append(ele)
+         }
+      }
       class Cargo {
          /** @type {Elements} */
          parent
@@ -337,30 +355,12 @@ export default class Elements {
          get incidental() { return Number(incidental("lots").split(" ")[0]) }
          /** @param {number} value */
          set incidental(value) { incidental("lots", value, "Lot") }
-         /** @returns {number} */
-         get majorTonnage() { return Number(major("tonnage").split(" ")[0]) }
-         /** @param {number} value */
-         set majorTonnage(value) { major("tonnage", value, "Ton") }
-         /** @returns {number} */
-         get minorTonnage() { return Number(minor("tonnage").split(" ")[0]) }
-         /** @param {number} value */
-         set minorTonnage(value) { minor("tonnage", value, "Ton") }
-         /** @returns {number} */
-         get incidentalTonnage() { return Number(incidental("tonnage").split(" ")[0]) }
-         /** @param {number} value */
-         set incidentalTonnage(value) { incidental("tonnage", value, "Ton") }
-         /** @returns {number} */
-         get majorCost() { return major("cost") }
-         /** @param {number} value */
-         set majorCost(value) { major("cost", value) }
-         /** @returns {number} */
-         get minorCost() { return minor("cost") }
-         /** @param {number} value */
-         set minorCost(value) { minor("cost", value) }
-         /** @returns {number} */
-         get incidentalCost() { return incidental("cost") }
-         /** @param {number} value */
-         set incidentalCost(value) { incidental("cost", value) }
+         /** @param {CargoLotValue[]} values */
+         set majorLots(values) { updateLots(cargo.major, values) }
+         /** @param {CargoLotValue[]} values */
+         set minorLots(values) { updateLots(cargo.minor, values) }
+         /** @param {CargoLotValue[]} values */
+         set incidentalLots(values) { updateLots(cargo.incidental, values) }
       }
       return new Cargo(this)
    }

@@ -2,6 +2,7 @@
    --site-border: 1px rgb(71, 71, 71) solid;
    --header-color: rgb(248, 202, 185);
    --header-background: rgb(32, 38, 50);
+   --highlight-color: rgb(189, 60, 19);
 }
 
 .container {
@@ -39,6 +40,31 @@
 
 #submit {
    width: 100%;
+}
+
+.lot-container {
+   display: grid;
+   grid-auto-rows: minmax(1fr, auto);
+   column-gap: 0.5em;
+}
+
+.lot-container>div:nth-child(odd) {
+   background-color: var(--header-background);
+   border: 0.5px solid var(--header-background);
+}
+
+.lot-container>div:nth-child(even) {
+   border: 0.5px solid var(--pico-background-color);
+}
+
+.lot-container>div {
+   display: grid;
+   grid-template-columns: 1fr 1fr;
+   column-gap: 0.5em;
+}
+
+.lot-container>div:hover {
+   border: 0.5px solid var(--highlight-color);
 }
 
 @media (min-width: 768px) {
@@ -97,7 +123,7 @@
 
    #cargo>div {
       display: grid;
-      grid-auto-rows: repeat(4, 1fr);
+      grid-template-rows: auto auto 1fr;
       column-gap: 0.5em;
    }
 

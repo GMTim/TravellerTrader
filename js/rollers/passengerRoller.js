@@ -1,5 +1,6 @@
 
 import DiceRoller from "../utilities/DiceRoller.js"
+import CreditFormatter from "../utilities/CreditFormatter.js"
 
 /**
  * @typedef {import("../travellerAPI.js").TravellerWorld} TravellerWorld
@@ -225,7 +226,7 @@ export default class PassengerRoller {
    }
    /** @returns {FormattedPassengerPriceTable} */
    get formattedPassengerPrice() {
-      const format = (price) => `Cr${price.toLocaleString("en-US")}`
+      const format = CreditFormatter
       const price = this.passengerPrice
       return { high: format(price.high), middle: format(price.middle), basic: format(price.basic), low: format(price.low) }
    }

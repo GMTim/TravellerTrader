@@ -3,6 +3,7 @@ import PassengerRoller from "./rollers/passengerRoller.js"
 import TravellerAPI from "./travellerAPI.js"
 import DiceRoller from "./utilities/DiceRoller.js"
 import MailRoller from "./rollers/mailRoller.js"
+import CargoRoller from "./rollers/cargoRoller.js"
 
 /**
  * @typedef {import("./rollers/passengerRoller.js").PassengerManifest} PassengerManifest
@@ -51,6 +52,7 @@ export default class TradeWizard {
    passengers = null
    /** @type {MailCargo|null} */
    mail = null
+   cargo = null
 
    /**
     * Binds submit handling for loading route data and generating derived results.
@@ -61,7 +63,11 @@ export default class TradeWizard {
          eles.system.setLoading()
          await this.getWorlds()
          this.getPassengers()
-         this.passengers = PassengerRoller.create(this.currentWorld, this.destinationWorld, this.numberOfParsecs, this.passengerSkillCheck).roll().passengers
+         this.passengers = PassengerRoller.create(
+            this.currentWorld,
+            this.destinationWorld,
+            this.numberOfParsecs,
+            this.passengerSkillCheck).roll().passengers
          eles.passenger.high = this.passengers.high.amount.passengerRoll.total
          eles.passenger.middle = this.passengers.middle.amount.passengerRoll.total
          eles.passenger.basic = this.passengers.basic.amount.passengerRoll.total
@@ -80,6 +86,18 @@ export default class TradeWizard {
             this.mailSOCDM).roll().mail
          eles.mail.containers = this.mail.containers
          eles.mail.tonnage = this.mail.tons
+         this.cargo = CargoRoller.create(
+            this.currentWorld,
+            this.destinationWorld,
+            this.numberOfParsecs,
+            this.frieghtSkillCheck
+         ).roll().cargo
+         eles.cargo.major = this.cargo.major.amount
+         eles.cargo.majorLots = this.cargo.major.lots
+         eles.cargo.minor = this.cargo.minor.amount
+         eles.cargo.minorLots = this.cargo.minor.lots
+         eles.cargo.incidental = this.cargo.incidental.amount
+         eles.cargo.incidentalLots = this.cargo.incidental.lots
          eles.system.removeLoading()
       })
    }
