@@ -12,15 +12,18 @@ import DiceRoller from "../utilities/DiceRoller.js"
  */
 
 /**
+ * @typedef {object} MailRollerDependencies
+ * @property {DiceRoller} diceRoller Dice roller used to resolve mail checks.
+ */
+
+/**
  * Rolls mail availability for a route between two worlds.
  */
 export default class MailRoller {
    /**
     * Dice roller used to resolve mail availability and container count.
     *
-    * @type {{
-    *    diceRoller: DiceRoller
-    * }}
+    * @type {MailRollerDependencies}
     */
    private = {
       diceRoller: DiceRoller.create()
@@ -65,33 +68,35 @@ export default class MailRoller {
    }
 
    /** @returns {number} */
-   get shipArmedDM() { isShipArmed ? 2 : 0 }
+   get shipArmedDM() { return this.isShipArmed ? 2 : 0 }
 
    /** @returns {number} */
-   get worldDM() { this.freightTrafficDM.currentWorld.UWP.techLevel.lessThan("6") ? -4 : 0 }
+   get worldDM() { return this.freightTrafficDM.currentWorld.UWP.techLevel.lessThan("6") ? -4 : 0 }
 
    /** @returns {number} */
-   get totalDM() { this.freightDM + this.shipArmedDM + this.worldDM }
+   get totalDM() { return this.freightDM + this.shipArmedDM + this.worldDM }
 
    /**
-    * Rolls mail availability and stores the accepted container and tonnage result.
+    * Rolls mail availability and stores the accepted container and tonnage result
+    * on the `mail` property.
     *
-    * @returns {void}
+    * @returns {MailRoller}
     */
    roll() {
       const check = this.private.diceRoller.roll(this.totalDM).total
       if (check < 12) {
          this.mail.containers = 0
          this.mail.tons = 0
-         return
+         return this
       }
       const containers = this.private.diceRoller.roll(undefined, 1).total
       this.mail.containers = containers
       this.mail.tons = containers * 5
+      return this
    }
 
    /**
-    * Creates a mail roller.
+    * Creates a mail roller instance for a route.
     *
     * @param {TravellerWorld|null} currentWorld Current world data.
     * @param {TravellerWorld|null} destinationWorld Destination world data.

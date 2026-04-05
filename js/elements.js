@@ -27,21 +27,49 @@
  */
 
 /**
+ * @typedef {object} FrieghtFormValues
+ * @property {number} skillRoll Freight skill check roll.
+ */
+
+/**
  * @typedef {object} ElementsInputs
  * @property {{ current: JQuery, destination: JQuery, numberOfParsecs: JQuery }} system System form inputs.
  * @property {{ skillRoll: JQuery }} passenger Passenger form inputs.
+ * @property {{ skillRoll: JQuery }} frieght Frieght form inputs.
+ * @property {{ navelOrScoutRank: JQuery, socDM: JQuery, isShipArmed: JQuery }} mail Mail form inputs.
  * @property {JQuery} submit Route submit button.
  */
 
 /**
  * @typedef {object} ElementsDisplay
  * @property {{ high: JQuery, middle: JQuery, basic: JQuery, low: JQuery }} passengers Passenger output containers.
+ * @property {{ containers: JQuery, tonnage: JQuery }} mail Mail output containers.
+ */
+
+/**
+ * @typedef {object} MailFormValues
+ * @property {number} navelOrScoutRank Highest naval or scout rank modifier selected in the UI.
+ * @property {number} socDM Social standing DM selected in the UI.
+ * @property {number} containers Number of mail containers displayed in the UI.
+ * @property {number} tonnage Total mail tonnage displayed in the UI.
  */
 
 /**
  * Provides accessors for UI elements and normalized world input values.
  */
 export default class Elements {
+   constructor() {
+      this.inputs.mail.isShipArmed.on("change", (event) => {
+         let target = $(event.target)
+         let id = target.attr("id")
+         if (target.is(":checked")) {
+            $(`label[for="${id}"]`).text("Yes")
+         } else {
+            $(`label[for="${id}"]`).text("No")
+         }
+      })
+   }
+
    /**
     * Raw jQuery-backed form controls used by the app.
     *
@@ -56,6 +84,14 @@ export default class Elements {
          },
          passenger: {
             skillRoll: $("#passengerSkillRoll")
+         },
+         frieght: {
+            skillRoll: $("#frieghtSkillRoll")
+         },
+         mail: {
+            navelOrScoutRank: $("#mailNavelOrScoutRank"),
+            socDM: $("#mailSOCDM"),
+            isShipArmed: $("#isShipArmed")
          },
          submit: $("#submit")
       }
@@ -73,6 +109,10 @@ export default class Elements {
             middle: $("#passengersMiddle"),
             basic: $("#passengersBasic"),
             low: $("#passengersLow")
+         },
+         mail: {
+            containers: $("#mailContainers"),
+            tonnage: $("#mailTonnage")
          }
       }
    }
@@ -98,6 +138,8 @@ export default class Elements {
       }
    }
    /**
+    * Reads the passenger-related form and result values shown in the UI.
+    *
     * @returns {PassengerFormValues}
     */
    get passenger() {
@@ -165,6 +207,64 @@ export default class Elements {
          set lowCost(value) { this.parent.display.passengers.low.children(".cost").text(value) }
       }
       return new Passenger(this)
+   }
+   /**
+    * Reads the freight-related form values shown in the UI.
+    *
+    * @returns {FrieghtFormValues}
+    */
+   get frieght() {
+      /**
+       * Reads freight form values in the UI.
+       */
+      class Frieght {
+         /** @type {Elements} */
+         parent
+
+         /**
+          * @param {Elements} parent Parent UI accessor.
+         */
+         constructor(parent) { this.parent = parent }
+
+         /** @returns {number} */
+         get skillRoll() { return Number(this.parent.inputs.frieght.skillRoll.val()) }
+      }
+      return new Frieght(this)
+   }
+   /**
+    * Reads and writes the mail-related form and result values shown in the UI.
+    *
+    * @returns {MailFormValues}
+    */
+   get mail() {
+      /**
+       * Reads and writes mail result values in the UI.
+       */
+      class Mail {
+         /** @type {Elements} */
+         parent
+
+         /**
+          * @param {Elements} parent Parent UI accessor.
+         */
+         constructor(parent) { this.parent = parent }
+
+         /** @returns {number} */
+         get navelOrScoutRank() { return Number(this.parent.inputs.mail.navelOrScoutRank.val()) }
+         /** @returns {number} */
+         get socDM() { return Number(this.parent.inputs.mail.socDM.val()) }
+         /** @returns {boolean} */
+         get isShipArmed() { return this.parent.inputs.mail.isShipArmed.is(":checked") }
+         /** @returns {number} */
+         get containers() { return Number(this.parent.display.mail.containers.children(".amount").text()) }
+         /** @param {number} value */
+         set containers(value) { this.parent.display.mail.containers.children(".amount").text(value) }
+         /** @returns {number} */
+         get tonnage() { return Number(this.parent.display.mail.tonnage.text()) }
+         /** @param {number} value */
+         set tonnage(value) { this.parent.display.mail.tonnage.children(".amount").text(value) }
+      }
+      return new Mail(this)
    }
 
    /**

@@ -36,6 +36,27 @@
                      Roll Broker or Carouse or Streetwise
                      <input id="passengerSkillRoll" type="number" />
                   </label>
+                  <hr />
+                  <h3>Frieght</h3>
+                  <label>
+                     Roll Broker or Streetwise
+                     <input id="frieghtSkillRoll" type="number" />
+                  </label>
+                  <hr />
+                  <h3>Mail</h3>
+                  <label>
+                     Highest Navel or Scout Rank
+                     <input id="mailNavelOrScoutRank" type="number" />
+                  </label>
+                  <label>
+                     Highest SOC DM
+                     <input id="mailSOCDM" type="number" />
+                  </label>
+                  <label>
+                     Is Ship Armed<br />
+                     <input id="isShipArmed" type="checkbox" value="isShipArmed" />
+                     <label for="isShipArmed">No</label>
+                  </label>
                   <button id="submit" aria-busy="false" class="outline">Submit</button>
                </fieldset>
             </form>
@@ -66,6 +87,14 @@
             </div>
             <div id="mail">
                <h3>Mail</h3>
+               <div id="mailContainers">
+                  <div class="top">Containers</div>
+                  <div class="bottom amount">-</div>
+               </div>
+               <div id="mailTonnage">
+                  <div class="top">Tonnage</div>
+                  <div class="bottom amount">-</div>
+               </div>
             </div>
          </div>
       </div>

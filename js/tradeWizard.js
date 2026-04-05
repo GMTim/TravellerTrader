@@ -2,24 +2,29 @@ import Elements from "./elements.js"
 import PassengerRoller from "./rollers/passengerRoller.js"
 import TravellerAPI from "./travellerAPI.js"
 import DiceRoller from "./utilities/DiceRoller.js"
+import MailRoller from "./rollers/mailRoller.js"
 
 /**
  * @typedef {import("./rollers/passengerRoller.js").PassengerManifest} PassengerManifest
+ * @typedef {import("./rollers/mailRoller.js").MailCargo} MailCargo
  * @typedef {import("./travellerAPI.js").TravellerWorld} TravellerWorld
  */
 
 /**
- * Coordinates world lookup and passenger roll calculation from the UI.
+ * @typedef {object} TradeWizardDependencies
+ * @property {TravellerAPI} api API client used for world lookups.
+ * @property {Elements} eles UI element accessor layer.
+ * @property {DiceRoller} roller Shared dice roller instance.
+ */
+
+/**
+ * Coordinates world lookup and route calculations from the UI.
  */
 export default class TradeWizard {
    /**
     * Internal service and UI dependencies.
     *
-    * @type {{
-    *    api: TravellerAPI,
-    *    eles: Elements,
-    *    roller: DiceRoller
-    * }}
+    * @type {TradeWizardDependencies}
     */
    private = {
       api: TravellerAPI.create(),
@@ -34,11 +39,21 @@ export default class TradeWizard {
    numberOfParsecs
    /** @type {number} */
    passengerSkillCheck
+   /** @type {number} */
+   frieghtSkillCheck
+   /** @type {number} */
+   mailNavelOrScoutRank
+   /** @type {number} */
+   mailSOCDM
+   /** @type {boolean} */
+   mailIsShipedArmed
    /** @type {PassengerManifest|null} */
    passengers = null
+   /** @type {MailCargo|null} */
+   mail = null
 
    /**
-    * Binds submit handling for loading world data and generating passenger rolls.
+    * Binds submit handling for loading route data and generating derived results.
     */
    constructor() {
       this.private.eles.submitPressed(async _ => {
@@ -55,12 +70,23 @@ export default class TradeWizard {
          eles.passenger.middleCost = this.passengers.middle.cost
          eles.passenger.basicCost = this.passengers.basic.cost
          eles.passenger.lowCost = this.passengers.low.cost
+         this.mail = MailRoller.create(
+            this.currentWorld,
+            this.destinationWorld,
+            this.numberOfParsecs,
+            this.frieghtSkillCheck,
+            this.mailIsShipedArmed,
+            this.mailNavelOrScoutRank,
+            this.mailSOCDM).roll().mail
+         eles.mail.containers = this.mail.containers
+         eles.mail.tonnage = this.mail.tons
          eles.system.removeLoading()
       })
    }
 
    /**
-    * Fetches current and destination world data from the Traveller API.
+    * Fetches current and destination world data from the Traveller API and caches
+    * the current mail-related input values needed for later route calculations.
     *
     * @returns {Promise<TradeWizard>}
     */
@@ -71,11 +97,17 @@ export default class TradeWizard {
       const destination = this.private.eles.system.destination
       this.destinationWorld = await api.getWorld(destination.sector, destination.hex)
       this.numberOfParsecs = this.private.eles.system.numberOfParsecs
+      const frieght = this.private.eles.frieght
+      this.frieghtSkillCheck = frieght.skillRoll
+      const mail = this.private.eles.mail
+      this.mailNavelOrScoutRank = mail.navelOrScoutRank
+      this.mailSOCDM = mail.socDM
+      this.mailIsShipedArmed = mail.isShipArmed
       return this
    }
 
    /**
-    * Reads the passenger skill modifier from the UI.
+    * Reads the passenger skill modifier from the UI and stores it on the instance.
     *
     * @returns {TradeWizard}
     */
@@ -85,6 +117,8 @@ export default class TradeWizard {
    }
 
    /**
+    * Creates a fully wired trade wizard instance.
+    *
     * @returns {TradeWizard}
     */
    static create() {

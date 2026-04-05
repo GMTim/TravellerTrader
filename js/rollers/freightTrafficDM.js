@@ -108,10 +108,10 @@ export default class FreightTrafficDM {
    }
 
    /** @returns {number} */
-   get currentWorldDM() { return this.private.worldDM(this.currentWorldDM) }
+   get currentWorldDM() { return this.private.worldDM(this.currentWorld) }
 
    /** @returns {number} */
-   get destinationWorldDM() { return this.private.worldDM(this.destinationWorldDM) }
+   get destinationWorldDM() { return this.private.worldDM(this.destinationWorld) }
 
    /** @returns {number} */
    get parsecDM() { return this.numberOfParsecs }
@@ -123,7 +123,7 @@ export default class FreightTrafficDM {
    get incidentalCargoDM() { return 2 }
 
    /** @returns {number} */
-   get totalDM() { this.currentWorldDM + this.destinationWorldDM + this.parsecDM }
+   get totalDM() { return this.currentWorldDM + this.destinationWorldDM + this.parsecDM }
 
    /**
     * Creates a freight traffic DM calculator.
@@ -135,6 +135,6 @@ export default class FreightTrafficDM {
     * @returns {FreightTrafficDM}
     */
    static create(currentWorld, destinationWorld, numberOfParsecs, skillCheck) {
-      return new MailRoller(currentWorld, destinationWorld, numberOfParsecs, skillCheck)
+      return new FreightTrafficDM(currentWorld, destinationWorld, numberOfParsecs, skillCheck)
    }
 }
