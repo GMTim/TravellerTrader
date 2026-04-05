@@ -14,13 +14,15 @@
 }
 
 #passengers>div,
-#mail>div {
+#mail>div,
+#cargo>div {
    display: block;
    border: var(--site-border);
 }
 
 #passengers>div>div:not(:first-child),
-#mail>div>div:not(:first-child) {
+#mail>div>div:not(:first-child),
+#cargo>div>div:not(:first-child) {
    border-top: var(--site-border);
 }
 
@@ -65,7 +67,7 @@
 
    #passengers>div {
       display: grid;
-      grid-auto-rows: repeat(3, 4fr);
+      grid-auto-rows: repeat(3, 1fr);
       column-gap: 0.5em;
    }
 
@@ -80,7 +82,22 @@
 
    #mail>div {
       display: grid;
-      grid-auto-rows: repeat(2, 4fr);
+      grid-auto-rows: repeat(2, 1fr);
+      column-gap: 0.5em;
+   }
+
+   #cargo {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+   }
+
+   #cargo>h3 {
+      grid-column: 1 / 4;
+   }
+
+   #cargo>div {
+      display: grid;
+      grid-auto-rows: repeat(4, 1fr);
       column-gap: 0.5em;
    }
 

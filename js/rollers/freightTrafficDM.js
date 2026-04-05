@@ -1,19 +1,22 @@
 /** @typedef {import("../travellerAPI.js").TravellerWorld} TravellerWorld */
 
 /**
+ * @typedef {object} FreightTrafficDependencies
+ * @property {(world: TravellerWorld|null) => number} worldDM Calculates the total freight DM for a world.
+ * @property {(world: TravellerWorld|null) => number} worldPopDM Calculates the population-based freight DM.
+ * @property {(world: TravellerWorld|null) => number} worldPortDM Calculates the starport-based freight DM.
+ * @property {(world: TravellerWorld|null) => number} worldTechDM Calculates the tech-level-based freight DM.
+ * @property {(world: TravellerWorld|null) => number} worldZoneDM Calculates the travel-zone-based freight DM.
+ */
+
+/**
  * Calculates freight traffic die modifiers for a route between two worlds.
  */
 export default class FreightTrafficDM {
    /**
     * World-specific freight DM helpers.
     *
-    * @type {{
-    *    worldDM: (world: TravellerWorld|null) => number,
-    *    worldPopDM: (world: TravellerWorld|null) => number,
-    *    worldPortDM: (world: TravellerWorld|null) => number,
-    *    worldTechDM: (world: TravellerWorld|null) => number,
-    *    worldZoneDM: (world: TravellerWorld|null) => number
-    * }}
+    * @type {FreightTrafficDependencies}
     */
    private = {
       /**
@@ -107,10 +110,10 @@ export default class FreightTrafficDM {
       this.skillCheck = skillCheck
    }
 
-   /** @returns {number} */
+   /** @returns {number} Freight DM contributed by the current world. */
    get currentWorldDM() { return this.private.worldDM(this.currentWorld) }
 
-   /** @returns {number} */
+   /** @returns {number} Freight DM contributed by the destination world. */
    get destinationWorldDM() { return this.private.worldDM(this.destinationWorld) }
 
    /** @returns {number} */
@@ -122,7 +125,7 @@ export default class FreightTrafficDM {
    /** @returns {number} */
    get incidentalCargoDM() { return 2 }
 
-   /** @returns {number} */
+   /** @returns {number} Total freight traffic DM for the route before cargo-class modifiers. */
    get totalDM() { return this.currentWorldDM + this.destinationWorldDM + this.parsecDM }
 
    /**

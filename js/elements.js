@@ -32,6 +32,19 @@
  */
 
 /**
+ * @typedef {object} CargoFormValues
+ * @property {number} major Number of major cargo lots displayed in the UI.
+ * @property {number} minor Number of minor cargo lots displayed in the UI.
+ * @property {number} incidental Number of incidental cargo lots displayed in the UI.
+ * @property {number} majorTonnage Major cargo tonnage displayed in the UI.
+ * @property {number} minorTonnage Minor cargo tonnage displayed in the UI.
+ * @property {number} incidentalTonnage Incidental cargo tonnage displayed in the UI.
+ * @property {string} majorCost Major cargo cost text.
+ * @property {string} minorCost Minor cargo cost text.
+ * @property {string} incidentalCost Incidental cargo cost text.
+ */
+
+/**
  * @typedef {object} ElementsInputs
  * @property {{ current: JQuery, destination: JQuery, numberOfParsecs: JQuery }} system System form inputs.
  * @property {{ skillRoll: JQuery }} passenger Passenger form inputs.
@@ -44,12 +57,14 @@
  * @typedef {object} ElementsDisplay
  * @property {{ high: JQuery, middle: JQuery, basic: JQuery, low: JQuery }} passengers Passenger output containers.
  * @property {{ containers: JQuery, tonnage: JQuery }} mail Mail output containers.
+ * @property {{ major: JQuery, minor: JQuery, incidental: JQuery }} cargo
  */
 
 /**
  * @typedef {object} MailFormValues
  * @property {number} navelOrScoutRank Highest naval or scout rank modifier selected in the UI.
  * @property {number} socDM Social standing DM selected in the UI.
+ * @property {boolean} isShipArmed Whether the mail contract is being evaluated for an armed ship.
  * @property {number} containers Number of mail containers displayed in the UI.
  * @property {number} tonnage Total mail tonnage displayed in the UI.
  */
@@ -58,16 +73,23 @@
  * Provides accessors for UI elements and normalized world input values.
  */
 export default class Elements {
+   /**
+    * Wires the armed-mail toggle label to reflect the current checkbox state.
+    */
    constructor() {
-      this.inputs.mail.isShipArmed.on("change", (event) => {
-         let target = $(event.target)
-         let id = target.attr("id")
+      const target = this.inputs.mail.isShipArmed
+      const id = this.inputs.mail.isShipArmed.attr("id")
+      const check = () => {
          if (target.is(":checked")) {
             $(`label[for="${id}"]`).text("Yes")
          } else {
             $(`label[for="${id}"]`).text("No")
          }
+      }
+      this.inputs.mail.isShipArmed.on("change", (event) => {
+         check()
       })
+      check()
    }
 
    /**
@@ -113,6 +135,11 @@ export default class Elements {
          mail: {
             containers: $("#mailContainers"),
             tonnage: $("#mailTonnage")
+         },
+         cargo: {
+            major: $("#cargoMajor"),
+            minor: $("#cargoMinor"),
+            incidental: $("#cargoIncidental"),
          }
       }
    }
@@ -265,6 +292,77 @@ export default class Elements {
          set tonnage(value) { this.parent.display.mail.tonnage.children(".amount").text(value) }
       }
       return new Mail(this)
+   }
+   /**
+    * Reads and writes cargo-related result values shown in the UI.
+    *
+    * @returns {CargoFormValues}
+    */
+   get cargo() {
+      const cargo = this.display.cargo
+      const update = (ele, target, value, postFix) => {
+         const e = cargo[ele].children(`.${target}`)
+         if (value) {
+            if (postFix) {
+               postFix = ` ${postFix}`
+               if (value > 1) {
+                  postFix = `${postFix}s`
+               }
+            } else { postFix = "" }
+            e.text(value + postFix)
+         }
+         return e.text()
+      }
+      const major = (target, value, postFix) => update("major", target, value, postFix)
+      const minor = (target, value, postFix) => update("minor", target, value, postFix)
+      const incidental = (target, value, postFix) => update("incidental", target, value, postFix)
+      class Cargo {
+         /** @type {Elements} */
+         parent
+
+         /**
+          * @param {Elements} parent Parent UI accessor.
+         */
+         constructor(parent) { this.parent = parent }
+
+         /** @returns {number} */
+         get major() { return Number(major("lots").split(" ")[0]) }
+         /** @param {number} value */
+         set major(value) { major("lots", value, "Lot") }
+         /** @returns {number} */
+         get minor() { return Number(minor("lots").split(" ")[0]) }
+         /** @param {number} value */
+         set minor(value) { minor("lots", value, "Lot") }
+         /** @returns {number} */
+         get incidental() { return Number(incidental("lots").split(" ")[0]) }
+         /** @param {number} value */
+         set incidental(value) { incidental("lots", value, "Lot") }
+         /** @returns {number} */
+         get majorTonnage() { return Number(major("tonnage").split(" ")[0]) }
+         /** @param {number} value */
+         set majorTonnage(value) { major("tonnage", value, "Ton") }
+         /** @returns {number} */
+         get minorTonnage() { return Number(minor("tonnage").split(" ")[0]) }
+         /** @param {number} value */
+         set minorTonnage(value) { minor("tonnage", value, "Ton") }
+         /** @returns {number} */
+         get incidentalTonnage() { return Number(incidental("tonnage").split(" ")[0]) }
+         /** @param {number} value */
+         set incidentalTonnage(value) { incidental("tonnage", value, "Ton") }
+         /** @returns {number} */
+         get majorCost() { return major("cost") }
+         /** @param {number} value */
+         set majorCost(value) { major("cost", value) }
+         /** @returns {number} */
+         get minorCost() { return minor("cost") }
+         /** @param {number} value */
+         set minorCost(value) { minor("cost", value) }
+         /** @returns {number} */
+         get incidentalCost() { return incidental("cost") }
+         /** @param {number} value */
+         set incidentalCost(value) { incidental("cost", value) }
+      }
+      return new Cargo(this)
    }
 
    /**
